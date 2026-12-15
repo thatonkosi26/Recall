@@ -1,0 +1,22 @@
+:root{--recall-blue:#00BFFF;--recall-blue-tint:rgba(0,191,255,.12);--blue:var(--recall-blue);--blue-light:var(--recall-blue-tint)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline-color:var(--recall-blue)}
+.wordmark-icon,.eyebrow-label,.workspace-kicker,.nav-link.is-current{color:var(--recall-blue)}
+.glasses-window-button{border-color:var(--recall-blue);background:var(--recall-blue);color:#fff;box-shadow:0 5px 15px rgba(0,191,255,.17)}
+.glasses-window-button:hover{background:var(--recall-blue);filter:brightness(.94)}
+.primary-button{border-color:var(--recall-blue);background:var(--recall-blue);color:#fff;box-shadow:0 7px 18px rgba(0,191,255,.16)}
+.primary-button:hover{background:var(--recall-blue);filter:brightness(.94);box-shadow:0 9px 23px rgba(0,191,255,.2)}
+.management-section-icon,.app-shell .management-section-icon,.app-shell .privacy-icon,.app-shell .history-icon,.app-shell .setting-icon{background:var(--recall-blue-tint);color:var(--recall-blue)}
+.person-tile-panel.selected,.app-shell .person-tile-panel.selected{border-color:rgba(0,191,255,.68)}
+.app-shell .switch-input:checked{border-color:var(--recall-blue);background:var(--recall-blue)}
+.avatar-edit-button,.avatar-remove-button{color:var(--recall-blue)}
+.hud-brand svg{color:var(--recall-blue);filter:drop-shadow(0 0 7px rgba(0,191,255,.46))}
+.glasses-window .hud-notifications,.glasses-window .hud-person{border-color:rgba(0,191,255,.55);background:linear-gradient(135deg,rgba(0,112,166,.2),rgba(224,240,252,.19))}
+.glasses-window .hud-person{border-left-color:var(--recall-blue)}
+.glasses-window .hud-bell,.glasses-window .blue-reminder,.glasses-window .hud-person-name p svg,.glasses-window .hud-last-conversation,.glasses-window .hud-location{color:var(--recall-blue)}
+.glasses-window .hud-count{background:var(--recall-blue);color:#174b61}
+.glasses-window .hud-subtitle{border-color:rgba(0,191,255,.55);background:linear-gradient(110deg,rgba(0,191,255,.18),rgba(224,240,252,.22))}
+.glasses-window .hud-subtitle>svg{color:var(--recall-blue);filter:drop-shadow(0 0 7px rgba(0,191,255,.4))}
+.glasses-window .hud-switch.is-on{border-color:var(--recall-blue);background:var(--recall-blue);box-shadow:0 0 18px rgba(0,191,255,.28)}
+.glasses-window .camera-prompt{border-color:rgba(0,191,255,.56);box-shadow:0 0 30px rgba(0,191,255,.16),0 18px 50px #192b4380}
+.glasses-window .camera-prompt-icon{color:var(--recall-blue)}
+.kind-family,.kind-birthday,.kind-other{color:var(--recall-blue)}

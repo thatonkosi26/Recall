@@ -1,0 +1,20 @@
+:root{--blue:var(--recall-blue);--blue-light:#aec7df;--ink:#293a4c;background:#eef1f4}
+body{background:radial-gradient(ellipse at 9% 3%,rgba(130,169,205,.16),transparent 37%),radial-gradient(ellipse at 94% 16%,rgba(171,196,220,.13),transparent 33%),linear-gradient(135deg,#f0f2f4,#e8edf2 58%,#f0f2f4)}
+.app-shell{position:relative}
+.app-header{border-color:rgba(255,255,255,.88);background:linear-gradient(115deg,rgba(255,255,255,.68),rgba(227,233,240,.5));box-shadow:0 8px 26px rgba(46,57,70,.08),inset 0 1px rgba(255,255,255,.92);backdrop-filter:blur(24px) saturate(1.1)}
+.main-nav{border-color:rgba(255,255,255,.75);background:rgba(225,230,236,.38);backdrop-filter:blur(16px)}
+.nav-link.is-current{background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(230,235,241,.67));color:#496d91;box-shadow:0 3px 11px rgba(48,62,78,.09),inset 0 1px white}
+.demo-indicator{border-color:rgba(255,255,255,.82);background:rgba(245,247,249,.44);backdrop-filter:blur(12px)}
+.app-shell .content-page .glass-panel{border-color:rgba(255,255,255,.88);background:linear-gradient(135deg,rgba(255,255,255,.63),rgba(222,229,236,.39));color:#34485d;box-shadow:0 13px 34px rgba(39,52,67,.09),inset 0 1px rgba(255,255,255,.82);backdrop-filter:blur(23px) saturate(1.12);-webkit-backdrop-filter:blur(23px) saturate(1.12)}
+.app-shell .content-page .person-card{border-left:2px solid #83a4c5;background:linear-gradient(135deg,rgba(255,255,255,.69),rgba(219,228,237,.47));color:#34485d;box-shadow:-7px 0 22px rgba(83,111,141,.08),0 13px 34px rgba(39,52,67,.09),inset 0 1px rgba(255,255,255,.82)}
+.app-shell .person-identity p{color:#687b8e}.app-shell .memory-snippet{color:#6487a9}.app-shell .memory-snippet strong{color:#3c5269}.app-shell .memory-snippet p{color:#526578}.app-shell .person-facts{color:#65778a}.app-shell .person-facts svg{color:#6689ab}.app-shell .person-card .mock-caption{color:#7a8998}.app-shell .person-card .panel-rule{background:rgba(91,112,132,.17)}
+.app-shell .privacy-card,.app-shell .settings-privacy{background:linear-gradient(125deg,rgba(255,255,255,.65),rgba(223,229,235,.42));color:#394d62}
+.app-shell .history-card,.app-shell .reminder-form-panel,.app-shell .reminders-page-panel,.app-shell .settings-panel{background:linear-gradient(135deg,rgba(255,255,255,.64),rgba(223,229,236,.4))}
+.app-shell .person-tile-panel,.app-shell .management-section{background:linear-gradient(130deg,rgba(255,255,255,.68),rgba(222,229,236,.42));color:#394d62}
+.app-shell .person-tile-panel.selected{border-color:#9aafc4}
+.app-shell .management-section-icon,.app-shell .privacy-icon,.app-shell .history-icon,.app-shell .setting-icon{background:rgba(123,151,180,.13);color:#607f9f}
+.app-shell .reminder-form input,.app-shell .reminder-form select{border-color:rgba(106,126,146,.22);background:rgba(250,251,252,.67);color:#394d62;backdrop-filter:blur(10px)}
+.app-shell .switch-input:checked{border-color:#6689ac;background:#6689ac}
+.app-shell .page-heading h1,.app-shell .management-sections-heading h2{color:#34495e}
+.workspace-intro{border-color:rgba(255,255,255,.9);background:linear-gradient(120deg,rgba(255,255,255,.68),rgba(218,226,234,.4));box-shadow:0 16px 40px rgba(39,52,67,.1),inset 0 1px rgba(255,255,255,.88);backdrop-filter:blur(24px) saturate(1.12)}
+.management-section-link:focus-visible{border-radius:16px}

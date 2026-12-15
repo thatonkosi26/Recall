@@ -1,0 +1,26 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Dependencies and build output
+node_modules
+dist
+dist-ssr
+*.local
+
+# Environment files (templates are safe to commit)
+.env
+.env.*
+!.env.example
+
+# Supabase local state
+.supabase/
+supabase/.temp/
+
+# Editor and operating system
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db

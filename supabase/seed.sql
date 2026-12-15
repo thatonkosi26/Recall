@@ -1,0 +1,1 @@
+-- Recall database seed placeholder. Add development seed data when the schema is defined.

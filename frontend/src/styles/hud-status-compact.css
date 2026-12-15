@@ -1,0 +1,7 @@
+.glasses-window .hud-system{width:max-content;min-width:0;height:44px;gap:12px;padding:0 14px;border-radius:24px;font-size:14px;box-shadow:inset 0 1px rgba(255,255,255,.58),0 4px 15px rgba(26,42,60,.12)}
+.glasses-window .hud-live,.glasses-window .hud-battery{gap:6px}
+.glasses-window .hud-live i{width:9px;height:9px}
+.glasses-window .hud-separator{height:20px;border-left-width:1px}
+.glasses-window .hud-battery svg{width:17px;height:17px}
+@media(max-width:680px){.glasses-window .hud-system{height:34px;gap:5px;padding:0 8px;border-radius:19px;font-size:10px}.glasses-window .hud-live,.glasses-window .hud-battery{gap:4px}.glasses-window .hud-live i{width:7px;height:7px}.glasses-window .hud-separator{height:16px}.glasses-window .hud-battery svg{width:13px;height:13px}}
+@media(max-width:370px){.glasses-window .hud-system{height:32px;gap:4px;padding:0 7px;font-size:9px}.glasses-window .hud-battery svg{width:12px;height:12px}}

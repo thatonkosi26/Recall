@@ -1,0 +1,4 @@
+.primary-button,.primary-button svg,.glasses-window-button,.glasses-window-button svg{color:#fff}
+.primary-button,.glasses-window-button{background:var(--recall-blue)}
+.primary-button:hover,.glasses-window-button:hover{background:var(--recall-blue);filter:brightness(.94)}
+.glasses-window .hud-switch.is-on{border-color:var(--recall-blue);background:var(--recall-blue);color:#fff;box-shadow:0 0 18px rgba(0,191,255,.28)}

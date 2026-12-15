@@ -1,0 +1,83 @@
+@media(min-width:681px){
+  .hud-brand{height:56px;min-width:205px;gap:12px;padding:0 19px}
+  .hud-brand svg{width:30px;height:30px}
+  .hud-brand span{font-size:23px}
+  .hud-system{height:56px;min-width:315px;gap:15px;padding:0 17px;font-size:16px}
+  .hud-live,.hud-battery{gap:7px}
+  .hud-live i{width:11px;height:11px}
+  .hud-separator{height:25px;border-left-width:1px}
+  .hud-battery svg{width:19px;height:19px}
+  .hud-subtitle{width:min(490px,42vw);min-height:72px;gap:15px;padding:11px 20px}
+  .hud-subtitle>svg{width:22px;height:22px}
+  .subtitle-copy{gap:4px}
+  .subtitle-copy strong{font-size:20px}
+  .subtitle-copy small{font-size:9px}
+  .hud-controls{gap:9px}
+  .hud-switch{width:62px;height:62px}
+  .hud-switch svg{width:21px;height:21px}
+  .hud-mic-state{top:-20px;font-size:9px}
+  .glasses-window .camera-prompt{width:min(290px,calc(100% - 32px));padding:15px 17px;border-radius:19px}
+  .glasses-window .camera-prompt-icon{width:40px;height:40px;margin-bottom:8px;border-radius:13px}
+  .glasses-window .camera-prompt-icon svg{width:22px;height:22px}
+  .glasses-window .camera-prompt h2{font-size:19px}
+  .glasses-window .camera-prompt p{font-size:12px}
+  .glasses-window .privacy-note{margin-top:9px;font-size:10px}
+  .hud-notifications{top:24%;left:2.2%;width:min(310px,23vw);padding:16px 20px 12px;border-radius:25px;background:linear-gradient(135deg,rgba(36,62,91,.32),rgba(213,232,253,.20));backdrop-filter:blur(14px) saturate(1.2)}
+  .hud-panel-heading{min-height:37px;gap:11px;padding-bottom:11px}
+  .hud-panel-heading h2{font-size:19px}
+  .hud-count{width:28px;height:28px;font-size:14px}
+  .hud-reminder{min-height:64px;gap:12px}
+  .hud-reminder-icon{width:34px;height:34px}
+  .hud-reminder-icon svg{width:21px;height:21px}
+  .hud-reminder strong{font-size:15px}
+  .hud-reminder small{font-size:13px}
+  .hud-person{top:18%;right:2.2%;width:min(410px,31vw);padding:17px 20px 13px;border-left-width:2px;border-radius:27px;background:linear-gradient(135deg,rgba(36,62,91,.31),rgba(213,232,253,.19));backdrop-filter:blur(14px) saturate(1.2);box-shadow:-9px 0 24px #529ce735,inset 0 1px #ffffff59,0 13px 34px #14283a30}
+  .hud-person-heading{gap:16px}
+  .hud-person-avatar{width:76px;height:76px}
+  .hud-person-avatar span{font-size:19px}
+  .hud-person-name h1{margin-bottom:7px;font-size:24px}
+  .hud-person-name p{gap:9px;font-size:15px}
+  .hud-person-name p svg{width:19px;height:19px}
+  .hud-divider{margin:13px 0}
+  .hud-last-conversation{grid-template-columns:26px 1fr;gap:12px}
+  .hud-last-conversation svg{width:21px;height:21px}
+  .hud-last-conversation strong{font-size:14px}
+  .hud-last-conversation p{margin-top:5px;font-size:15px;line-height:1.38}
+  .hud-location{gap:10px;margin-top:14px}
+  .hud-location svg{width:20px;height:20px}
+  .hud-location span{font-size:14px}
+  .hud-person .hud-example-label{margin-top:9px;font-size:9px}
+  .hud-notifications,.hud-person{box-shadow:0 12px 30px #14283a2b,inset 0 1px #ffffff57}
+  .hud-person{box-shadow:-8px 0 23px #529ce735,0 12px 30px #14283a2b,inset 0 1px #ffffff57}
+}
+@media(max-width:680px){
+  .hud-brand{height:41px;min-width:116px;gap:7px;padding:0 10px}
+  .hud-brand svg{width:22px;height:22px}
+  .hud-brand span{font-size:16px}
+  .hud-system{height:41px;gap:6px;padding:0 9px;font-size:10px}
+  .hud-live i{width:8px;height:8px}
+  .hud-separator{height:19px}
+  .hud-battery svg{width:15px;height:15px}
+  .hud-subtitle{bottom:15px;left:70px;right:70px;min-height:48px;gap:6px;padding:6px 8px;border-radius:16px}
+  .hud-subtitle>svg{width:15px;height:15px}
+  .subtitle-copy{gap:2px}
+  .subtitle-copy strong{font-size:10px}
+  .subtitle-copy small{font-size:7px}
+  .hud-controls{left:10px;bottom:14px;gap:5px}
+  .hud-switch{width:44px;height:44px}
+  .hud-switch svg{width:17px;height:17px}
+  .hud-mic-state{top:-15px;font-size:7px}
+  .glasses-window .camera-prompt{width:min(260px,calc(100% - 28px));padding:12px 14px;border-radius:17px}
+  .glasses-window .camera-prompt-icon{width:36px;height:36px;margin-bottom:7px}
+  .glasses-window .camera-prompt h2{font-size:16px}
+  .glasses-window .camera-prompt p{font-size:10px}
+  .glasses-window .privacy-note{margin-top:7px;font-size:9px}
+  .hud-notifications{left:12px;right:auto;width:min(255px,72vw);padding:9px 11px 7px;background:linear-gradient(135deg,rgba(36,62,91,.38),rgba(213,232,253,.23));backdrop-filter:blur(12px)}
+  .hud-person{top:auto;right:12px;bottom:91px;left:auto;width:min(285px,78vw);padding:10px 12px 8px;background:linear-gradient(135deg,rgba(36,62,91,.38),rgba(213,232,253,.23));backdrop-filter:blur(12px)}
+  .hud-person-avatar{width:46px;height:46px}
+  .hud-person-name h1{font-size:16px}
+  .hud-person-name p{font-size:10px}
+  .hud-last-conversation p{font-size:10px}
+  .hud-location span{font-size:10px}
+}
+@media(max-width:370px){.hud-brand{min-width:106px}.hud-brand span{font-size:15px}.hud-system{gap:5px;padding:0 7px;font-size:9px}.hud-notifications{width:min(235px,70vw)}.hud-person{width:min(265px,78vw)}.hud-subtitle{left:64px;right:64px}.subtitle-copy small{font-size:6px}.hud-controls{left:8px;gap:4px}.hud-switch{width:41px;height:41px}}

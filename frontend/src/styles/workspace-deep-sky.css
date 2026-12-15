@@ -1,0 +1,9 @@
+.app-shell .primary-button,.app-shell .primary-button svg,.app-shell .glasses-window-button,.app-shell .glasses-window-button svg{color:#fff}
+.app-shell .primary-button,.app-shell .glasses-window-button{background:var(--recall-blue);border-color:var(--recall-blue)}
+.app-shell .primary-button:hover,.app-shell .glasses-window-button:hover{background:var(--recall-blue);border-color:var(--recall-blue);filter:brightness(.94)}
+.app-shell .workspace-kicker,.app-shell .eyebrow-label{color:var(--recall-blue)}
+.app-shell .management-section-icon,.app-shell .privacy-icon,.app-shell .history-icon,.app-shell .setting-icon{color:var(--recall-blue)}
+.app-shell .preview-line{background:var(--recall-blue)}
+.app-shell .preview-card{box-shadow:0 0 18px rgba(0,191,255,.22)}
+.app-shell .workspace-preview{min-height:0;aspect-ratio:16/9;margin:0;overflow:hidden;border-color:rgba(255,255,255,.88);background:rgba(224,231,238,.45);box-shadow:0 14px 34px rgba(39,52,67,.14);backdrop-filter:blur(18px)}
+.app-shell .workspace-preview img{display:block;width:100%;height:100%;object-fit:contain;border-radius:inherit}

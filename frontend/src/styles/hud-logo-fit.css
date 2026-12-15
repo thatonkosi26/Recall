@@ -1,0 +1,5 @@
+.glasses-window .hud-brand{width:max-content;min-width:0;height:48px;gap:8px;padding:0 13px;border-radius:28px;background:linear-gradient(115deg,rgba(224,241,255,.43),rgba(203,226,252,.3));box-shadow:inset 0 1px rgba(255,255,255,.62),0 5px 18px rgba(25,46,73,.16)}
+.glasses-window .hud-brand svg{width:27px;height:27px}
+.glasses-window .hud-brand span{font-size:21px}
+@media(max-width:680px){.glasses-window .hud-brand{height:38px;gap:6px;padding:0 9px;border-radius:23px}.glasses-window .hud-brand svg{width:21px;height:21px}.glasses-window .hud-brand span{font-size:16px}}
+@media(max-width:370px){.glasses-window .hud-brand{height:36px;gap:5px;padding:0 8px}.glasses-window .hud-brand svg{width:19px;height:19px}.glasses-window .hud-brand span{font-size:15px}}

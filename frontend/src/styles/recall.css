@@ -1,0 +1,5 @@
+.greeting-chip{display:flex;align-items:center;justify-content:center;gap:14px;max-width:100%;min-height:57px;padding:9px 21px;border:1px solid rgba(255,255,255,.75);border-radius:999px;background:rgba(248,247,249,.78);color:#34394a;box-shadow:0 11px 30px rgba(25,27,38,.14);backdrop-filter:blur(22px)}
+.greeting-chip svg{flex:none;color:#4687d4}.greeting-chip span{font-size:17px;font-weight:560;letter-spacing:-.02em}.greeting-chip small{padding-left:10px;border-left:1px solid rgba(90,98,123,.2);color:#72798a;font-size:10px;white-space:nowrap}
+@media(max-width:720px){.greeting-chip{min-height:40px;gap:8px;padding:6px 12px}.greeting-chip svg{width:16px;height:16px}.greeting-chip span{font-size:12px}.greeting-chip small{font-size:8px;padding-left:7px}}
+@media(max-width:720px){.panel-toggles{top:54%;right:10px;bottom:auto}}
+html.large-text .status-copy strong,html.large-text .status-copy span,html.large-text .reminder-copy strong,html.large-text .reminder-copy span,html.large-text .person-facts,html.large-text .page-heading p,html.large-text .history-content>p,html.large-text .setting-copy small{font-size:calc(1em + 2px)}
