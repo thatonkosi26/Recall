@@ -1,0 +1,15 @@
+/* Keep the header's right-side controls from extending over the navigation. */
+.app-header{grid-template-columns:auto minmax(0,1fr) auto;column-gap:12px}
+.main-nav{min-width:0;max-width:100%;justify-self:center}
+.header-meta{min-width:max-content}
+
+@media(max-width:1200px) and (min-width:721px){
+  .nav-link{justify-content:center;min-width:38px;padding:9px 10px}
+  .nav-link span{display:none}
+  .main-nav{gap:2px}
+}
+
+@media(max-width:720px){
+  .app-header{grid-template-columns:auto minmax(0,1fr) auto}
+  .main-nav{grid-column:1/-1;grid-row:2;width:100%}
+}

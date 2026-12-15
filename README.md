@@ -9,7 +9,7 @@ Recall is an AI-powered memory assistance application designed to help people wi
 - React, TypeScript, and Vite
 - Tailwind CSS
 - React Router
-- Supabase (planned backend and database)
+- Supabase Auth, PostgreSQL, RLS, and private Storage
 - Google Gemini API through secure backend integration (planned)
 - React Hook Form and Zod
 - Lucide React, Sonner, and Recharts
@@ -21,7 +21,7 @@ frontend/                 React application
   public/                 Static assets
   src/                    Source code, grouped by UI domain
     components/           Layout, UI, and feature components
-    integrations/supabase/ Supabase client setup
+    integrations/supabase/ Supabase client, auth and data services
     pages/ hooks/ contexts/ services/ lib/ types/ utils/ styles/
 supabase/
   functions/               Planned Edge Function locations
@@ -42,19 +42,19 @@ npm install
 npm run dev
 ```
 
-Vite prints the local development URL. For a production build, run `npm run build`. Run TypeScript checks with `npm run typecheck`.
+Vite prints the local development URL. From `frontend`, run `npm run typecheck`, `npm run lint`, and `npm run build`. From the repository root, run the available migration contract checks with `node --test tests/*.test.mjs`.
 
-## Frontend demo
+## Frontend
 
-The main Recall window is the management workspace for people, memories, reminders, and preferences. Choose **Open Smart Glasses** to launch the separate HUD window. The glasses view has camera and microphone demo switches, status, battery, mock reminders, a familiar-person card, and a clearly marked sample subtitle. It does not perform recognition or speech-to-text.
+The main Recall window is the management workspace for people, memories, reminders, and preferences. Choose **Open Smart Glasses** to launch the separate HUD window. Both windows use account data from Supabase. Empty accounts show empty states instead of sample people or reminders. The glasses view does not perform recognition or speech-to-text; its microphone control is UI-only. The Overview image is the supplied visual reference, not an account record.
 
 Recall's blue accent is Deep Sky Blue (`#00BFFF`), used sparingly across the glass UI.
 
-On the **People** screen, use the picture button on any person to choose a JPG, PNG, or WebP image. Recall resizes the image and saves it in this browser, where it appears on that person's cards, including the Smart Glasses window. Use the remove button on the avatar to restore the initials placeholder. These are local demo profiles; photos are not uploaded or synced.
+On the **People** screen, use the picture button on a profile to set its image. Images are stored in the private profile image bucket and served through short-lived signed URLs.
 
 ## Environment variables
 
-Copy the root `.env.example` to `frontend/.env.local` and set the Supabase project URL and anonymous/publishable key when a project is available:
+Copy the root `.env.example` to `frontend/.env.local` and set the Supabase project URL and publishable key:
 
 ```env
 VITE_SUPABASE_URL=
@@ -65,4 +65,4 @@ These are public browser values, not secrets. Never add a Gemini API key to a `V
 
 ## Supabase setup
 
-Create a Supabase project separately, then copy its Project URL and anon/publishable key into `frontend/.env.local`. The application currently prepares the client only; it does not connect to a real project, create tables, or deploy Edge Functions. Add database schema and access policies through migrations before storing user data.
+Create a Supabase project separately, enable Email in Authentication, copy its Project URL and publishable key into `frontend/.env.local`, and apply the migration under `supabase/migrations`. See [the setup guide](docs/setup-guide.md) and [architecture notes](docs/architecture.md) for RLS, schema, test scope, and remaining deployment work. Without environment values, Recall displays setup and empty states and does not use sample account records.

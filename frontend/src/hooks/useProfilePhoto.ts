@@ -1,69 +1,39 @@
 import { useCallback, useEffect, useState } from 'react'
 import { toast } from 'sonner'
+import { useAuth } from '../integrations/supabase/AuthContext'
+import { peopleService } from '../integrations/supabase/services/people'
+import { profileImagesService } from '../integrations/supabase/services/profileImages'
 
-const storageKey = 'recall-demo-profile-photos'
-const changeEvent = 'recall-demo-profile-photo-changed'
-type PhotoMap = Record<string, string>
-
-function readPhotos(): PhotoMap {
-  try {
-    const value: unknown = JSON.parse(localStorage.getItem(storageKey) ?? '{}')
-    return value && typeof value === 'object' && !Array.isArray(value) ? value as PhotoMap : {}
-  } catch {
-    return {}
-  }
-}
-
-function updatePhoto(personId: string, photoUrl: string | null) {
-  const photos = readPhotos()
-  if (photoUrl) photos[personId] = photoUrl
-  else delete photos[personId]
-  localStorage.setItem(storageKey, JSON.stringify(photos))
-  window.dispatchEvent(new CustomEvent(changeEvent, { detail: { personId, photoUrl } }))
-}
-
-function resizePhoto(file: File): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader()
-    reader.onerror = () => reject(new Error('This picture could not be opened.'))
-    reader.onload = () => {
-      const image = new Image()
-      image.onerror = () => reject(new Error('This picture format could not be used.'))
-      image.onload = () => {
-        const maxDimension = 640
-        const scale = Math.min(1, maxDimension / Math.max(image.naturalWidth, image.naturalHeight))
-        const canvas = document.createElement('canvas')
-        canvas.width = Math.max(1, Math.round(image.naturalWidth * scale))
-        canvas.height = Math.max(1, Math.round(image.naturalHeight * scale))
-        const context = canvas.getContext('2d')
-        if (!context) return reject(new Error('This picture could not be prepared.'))
-        context.drawImage(image, 0, 0, canvas.width, canvas.height)
-        resolve(canvas.toDataURL('image/jpeg', 0.82))
-      }
-      image.src = String(reader.result)
-    }
-    reader.readAsDataURL(file)
-  })
+type ProfilePhotoEvent = CustomEvent<{ personId: string; url: string }>
+function announcePhoto(personId: string, url: string) {
+  window.dispatchEvent(new CustomEvent('recall:profile-photo-updated', { detail: { personId, url } }))
 }
 
 export function useProfilePhoto(personId: string) {
-  const [photoUrl, setPhotoUrl] = useState(() => readPhotos()[personId] ?? '')
+  const auth = useAuth()
+  const [photoUrl, setPhotoUrl] = useState('')
+  const [photoLoading, setPhotoLoading] = useState(false)
+  const [photoError, setPhotoError] = useState('')
 
   useEffect(() => {
-    const syncPhoto = (event: Event) => {
-      const detail = (event as CustomEvent<{ personId: string; photoUrl: string | null }>).detail
-      if (detail?.personId === personId) setPhotoUrl(detail.photoUrl ?? '')
+    let cancelled = false
+    const onPhotoChange = (event: Event) => {
+      const detail = (event as ProfilePhotoEvent).detail
+      if (detail.personId === personId) { setPhotoUrl(detail.url); setPhotoError('') }
     }
-    const syncAcrossWindows = (event: StorageEvent) => {
-      if (event.key === storageKey) setPhotoUrl(readPhotos()[personId] ?? '')
-    }
-    window.addEventListener(changeEvent, syncPhoto)
-    window.addEventListener('storage', syncAcrossWindows)
-    return () => {
-      window.removeEventListener(changeEvent, syncPhoto)
-      window.removeEventListener('storage', syncAcrossWindows)
-    }
-  }, [personId])
+    window.addEventListener('recall:profile-photo-updated', onPhotoChange)
+    setPhotoUrl('')
+    setPhotoError('')
+    if (!auth.configured || !personId) { setPhotoLoading(false); return () => { cancelled = true; window.removeEventListener('recall:profile-photo-updated', onPhotoChange) } }
+    setPhotoLoading(true)
+    void peopleService.list().then(async (people) => {
+      const path = people.find((person) => person.id === personId)?.profile_image_path
+      if (!path) return
+      const url = await profileImagesService.signedUrl(path)
+      if (!cancelled) setPhotoUrl(url)
+    }).catch((error: unknown) => { if (!cancelled) { setPhotoUrl(''); setPhotoError(error instanceof Error ? error.message : 'Profile photo could not be loaded.') } }).finally(() => { if (!cancelled) setPhotoLoading(false) })
+    return () => { cancelled = true; window.removeEventListener('recall:profile-photo-updated', onPhotoChange) }
+  }, [auth.configured, personId])
 
   const saveFile = useCallback(async (file: File) => {
     if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
@@ -75,22 +45,32 @@ export function useProfilePhoto(personId: string) {
       return
     }
     try {
-      const resized = await resizePhoto(file)
-      updatePhoto(personId, resized)
-      toast.success('Profile picture updated on this device.')
+      if (!auth.configured) throw new Error('Connect Supabase before saving a profile picture.')
+      const path = await profileImagesService.upload(personId, file)
+      const url = await profileImagesService.signedUrl(path)
+      setPhotoUrl(url)
+      setPhotoError('')
+      announcePhoto(personId, url)
+      toast.success('Profile picture updated securely.')
     } catch (error) {
       toast.error(error instanceof Error ? error.message : 'This picture could not be saved.')
     }
-  }, [personId])
+  }, [auth.configured, personId])
 
   const removePhoto = useCallback(() => {
     try {
-      updatePhoto(personId, null)
-      toast.success('Profile picture removed.')
+      if (!auth.configured) throw new Error('Connect Supabase before managing profile pictures.')
+      void peopleService.list().then(async (people) => {
+        const path = people.find((person) => person.id === personId)?.profile_image_path
+        if (path) await profileImagesService.remove(personId, path)
+        setPhotoUrl('')
+        announcePhoto(personId, '')
+        toast.success('Profile picture removed.')
+      }).catch(() => toast.error('The profile picture could not be removed.'))
     } catch {
       toast.error('The profile picture could not be removed.')
     }
-  }, [personId])
+  }, [auth.configured, personId])
 
-  return { photoUrl, saveFile, removePhoto }
+  return { photoUrl, photoLoading, photoError, saveFile, removePhoto }
 }

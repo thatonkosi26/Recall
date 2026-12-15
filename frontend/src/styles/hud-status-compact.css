@@ -5,3 +5,4 @@
 .glasses-window .hud-battery svg{width:17px;height:17px}
 @media(max-width:680px){.glasses-window .hud-system{height:34px;gap:5px;padding:0 8px;border-radius:19px;font-size:10px}.glasses-window .hud-live,.glasses-window .hud-battery{gap:4px}.glasses-window .hud-live i{width:7px;height:7px}.glasses-window .hud-separator{height:16px}.glasses-window .hud-battery svg{width:13px;height:13px}}
 @media(max-width:370px){.glasses-window .hud-system{height:32px;gap:4px;padding:0 7px;font-size:9px}.glasses-window .hud-battery svg{width:12px;height:12px}}
+.hud-empty-message{margin:10px 3px 3px;color:rgba(255,255,255,.88);font-size:13px;text-shadow:0 1px 5px rgba(0,0,0,.28)}.hud-no-person{display:grid;min-height:100px;place-items:center;color:rgba(255,255,255,.92);font-size:17px;text-align:center;text-shadow:0 1px 6px rgba(0,0,0,.3)}
