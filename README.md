@@ -1,5 +1,7 @@
 # Recall
 
+![Recall Smart Glasses living room HUD preview](frontend/public/recall-smart-glasses-preview.png)
+
 Recall is an AI-powered memory assistance application designed to help people with dementia or memory difficulties. Its future smart-glasses-inspired experience is intended to support familiar-person recognition, conversation recall, and reminders.
 
 ## Technology stack
