@@ -42,7 +42,7 @@ export function Settings() {
         <SettingRow icon={<Waves size={19} />} title="Reduce movement" detail="Use fewer animations and transitions." checked={reducedMotion} onChange={setReducedMotion} />
         <SettingRow icon={<Volume2 size={19} />} title="Spoken prompts" detail="Remember that you prefer spoken greetings." checked={spokenPrompts} onChange={setSpokenPrompts} />
       </GlassPanel>
-      <GlassPanel className="settings-privacy"><span className="privacy-icon"><ShieldCheck size={19} /></span><div><strong>Your privacy matters</strong><p>The camera preview stays in your browser. Recall does not record audio or video, identify faces, or process conversations.</p></div></GlassPanel>
+      <GlassPanel className="settings-privacy"><span className="privacy-icon"><ShieldCheck size={19} /></span><div><strong>Prototype privacy note</strong><p>Smart Glasses conversation sessions use browser speech recognition, which may send audio to the browser's speech service. The temporary transcript is sent to Gemini after session stop. Recall does not save raw audio or a full transcript. Use only synthetic or consenting test conversations.</p></div></GlassPanel>
       <p className="page-note">Your display preferences are saved only in this browser.</p>
     </main>
   )

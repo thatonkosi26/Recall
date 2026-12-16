@@ -25,7 +25,7 @@ Use `npm run typecheck`, `npm run lint`, and `npm run build` to check the fronte
 
 If credentials are missing, the app displays setup and empty states. It does not seed fake people, memories, reminders, or profile images into the interface or database.
 
-Do not put a Gemini API key in frontend environment variables. Configure it as an Edge Function secret when AI work begins. Gemini processing and face recognition are not implemented. Camera video is not recorded; current mic controls are UI-only.
+Do not put a Gemini API key in frontend environment variables. For the Phase 6B controlled prototype, configure it as a Supabase Edge Function secret and deploy `analyze-conversation`; details are in [the Phase 6B prototype guide](phase-6b-readiness.md). Camera video is not recorded. Conversation sessions use the browser's experimental speech-recognition service and are only for informed, consenting test participants.
 
 ## Tables and relationships
 

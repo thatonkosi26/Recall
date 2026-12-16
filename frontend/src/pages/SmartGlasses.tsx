@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { BatteryFull, Bell, Cake, CalendarDays, Camera, CameraOff, HeartPulse, Infinity as InfinityIcon, MapPin, MessageSquare, Mic, MicOff, UsersRound, Volume2 } from 'lucide-react'
+import { BatteryFull, Bell, Cake, CalendarDays, Camera, CameraOff, HeartPulse, Infinity as InfinityIcon, MapPin, MessageSquare, UsersRound, Volume2 } from 'lucide-react'
 import { useProfilePhoto } from '../hooks/useProfilePhoto'
 import { useWebcam } from '../hooks/useWebcam'
 import type { Reminder } from '../types'
@@ -11,10 +11,11 @@ import { conversationsService } from '../integrations/supabase/services/conversa
 import { remindersService } from '../integrations/supabase/services/reminders'
 import { consentService } from '../integrations/supabase/services/consent'
 import { faceReferenceService } from '../integrations/supabase/services/faceReferences'
-import type { PersonRecord, ReminderRecord } from '../integrations/supabase/database.types'
+import type { ConversationRecord, PersonRecord, ReminderRecord } from '../integrations/supabase/database.types'
 import { toast } from 'sonner'
 import { useRecognition } from '../recognition/RecognitionContext'
 import { humanSimilarity, MATCH_CONFIG, rankEmbedding } from '../recognition/matching.js'
+import { ConversationCapture } from '../components/conversations/ConversationCapture'
 
 function toHudReminder(row: ReminderRecord): Reminder { return { id: row.id, title: row.title, date: row.reminder_date, time: row.reminder_time?.slice(0, 5), kind: row.kind } }
 function fromDatabasePerson(row: PersonRecord) { return { id: row.id, name: row.full_name, relationship: row.relationship, lastConversation: row.description || 'No conversation summary yet.', lastInteraction: '', location: '', initials: row.full_name.split(/\s+/).map((part) => part[0]).join('').slice(0, 2).toUpperCase() } }
@@ -49,13 +50,13 @@ export function SmartGlasses() {
   const auth = useAuth()
   const recognition = useRecognition()
   const camera = useWebcam()
-  const [micEnabled, setMicEnabled] = useState(false)
   const [now, setNow] = useState(() => new Date())
   const [reminders, setReminders] = useState<Reminder[]>([])
   const [person, setPerson] = useState<Person | null>(null)
   const displayedPersonIdRef = useRef('')
   displayedPersonIdRef.current = person?.id ?? ''
   const [conversation, setConversation] = useState('')
+  const [latestSummary, setLatestSummary] = useState<ConversationRecord | null>(null)
   const [dataLoaded, setDataLoaded] = useState(false)
   const [recognitionState, setRecognitionState] = useState<'idle' | 'searching' | 'recognized' | 'unknown' | 'ambiguous' | 'poor-quality' | 'dismissed' | 'error'>('idle')
   const [newPersonName, setNewPersonName] = useState('')
@@ -77,7 +78,7 @@ export function SmartGlasses() {
   }, [])
 
   useEffect(() => {
-    if (!auth.configured) { setPerson(null); setConversation(''); setReminders([]); setDataLoaded(true); return }
+    if (!auth.configured) { setPerson(null); setConversation(''); setLatestSummary(null); setReminders([]); setDataLoaded(true); return }
     let cancelled = false
     const refresh = async () => {
       try {
@@ -85,6 +86,7 @@ export function SmartGlasses() {
         if (cancelled) return
         peopleRef.current = people
         conversationsRef.current = rows
+        setLatestSummary(rows.find((row) => row.processing_status === 'completed' && row.summary) ?? null)
         setReminders(reminderRows.map(toHudReminder).filter((reminder) => new Date(`${reminder.date}T23:59:59`).getTime() >= Date.now()))
       } catch (error) { if (!cancelled) toast.error(error instanceof Error ? error.message : 'Glasses information could not be loaded.') }
       finally { if (!cancelled) setDataLoaded(true) }
@@ -95,6 +97,16 @@ export function SmartGlasses() {
     const refreshTimer = window.setInterval(refresh, 30_000)
     return () => { cancelled = true; window.removeEventListener('focus', refresh); window.clearInterval(refreshTimer) }
   }, [auth.configured])
+
+  async function refreshConversationSummary() {
+    const rows = await conversationsService.list()
+    conversationsRef.current = rows
+    setLatestSummary(rows.find((row) => row.processing_status === 'completed' && row.summary) ?? null)
+    if (person) {
+      const associated = rows.find((row) => row.person_id === person.id && row.processing_status === 'completed' && row.summary)
+      setConversation(associated?.summary ?? person.lastConversation ?? 'No conversation summary yet.')
+    }
+  }
 
   useEffect(() => {
     recognition.request()
@@ -132,7 +144,7 @@ export function SmartGlasses() {
       if (!record) { setRecognitionState('unknown'); setPerson(null); setConversation(''); return }
       if (displayedPersonIdRef.current === record.id) { setRecognitionState('recognized'); return }
       setPerson(fromDatabasePerson(record))
-      const latest = conversationsRef.current.find((row) => row.person_id === record.id)
+      const latest = conversationsRef.current.find((row) => row.person_id === record.id && row.processing_status === 'completed' && row.summary)
       setConversation(latest?.summary ?? record.description ?? 'No conversation summary yet.')
       setRecognitionState('recognized')
     }
@@ -174,7 +186,7 @@ export function SmartGlasses() {
           await consentService.withdraw(consentId); consentId = ''
           await peopleService.remove(created.id); createdPersonId = ''
           setPerson(fromDatabasePerson(existingPerson))
-          const latest = conversationsRef.current.find((row) => row.person_id === existingPerson.id)
+          const latest = conversationsRef.current.find((row) => row.person_id === existingPerson.id && row.processing_status === 'completed' && row.summary)
           setConversation(latest?.summary ?? existingPerson.description ?? 'No conversation summary yet.')
           setRecognitionState('recognized'); setNewPersonName(''); setScanConsented(false)
           toast.success(`${existingPerson.full_name} is already enrolled.`)
@@ -247,16 +259,14 @@ export function SmartGlasses() {
         </div>}
       </section>
 
-      <div className="hud-subtitle" role="status" aria-live="polite">
+      <div className={`hud-subtitle ${latestSummary ? 'has-summary' : ''}`} role="status" aria-live="polite">
         <Volume2 size={27} />
-        <span className="subtitle-copy"><strong>{person ? `Recognised: ${person.name}` : recognitionState === 'unknown' ? "I don't recognise this person yet." : recognitionState === 'ambiguous' ? "I'm not sure who this is." : 'Ready when you are'}</strong><small>{camera.active ? 'Experimental local face recognition' : 'Speech-to-text is not connected'}</small></span>
+        <span className="subtitle-copy"><strong>{latestSummary ? 'Latest conversation · linked to your account' : person ? `Recognised: ${person.name}` : recognitionState === 'unknown' ? "I don't recognise this person yet." : recognitionState === 'ambiguous' ? "I'm not sure who this is." : 'Ready when you are'}</strong><small>{latestSummary ? latestSummary.summary : camera.active ? 'Experimental local face recognition' : 'Conversation processing prototype'}</small></span>
       </div>
 
+      <ConversationCapture onProcessed={refreshConversationSummary} />
+
       <div className="hud-controls" aria-label="Smart Glasses controls">
-        <button className={`hud-switch mic-switch ${micEnabled ? 'is-on' : ''}`} type="button" aria-label={micEnabled ? 'Turn listening mode off' : 'Turn listening mode on'} aria-pressed={micEnabled} title={micEnabled ? 'Listening mode on - Demo only, no audio captured' : 'Turn on listening mode - Demo only'} onClick={() => setMicEnabled((enabled) => !enabled)}>
-          {micEnabled ? <Mic size={25} /> : <MicOff size={25} />}
-        </button>
-        <span className="hud-mic-state" aria-live="polite">{micEnabled ? 'Mic on - Demo only' : 'Mic muted'}</span>
         <button className={`hud-switch camera-switch ${camera.active ? 'is-on' : ''}`} type="button" aria-label={camera.active ? 'Turn camera off' : 'Turn camera on'} aria-pressed={camera.active} title={camera.active ? 'Turn camera off' : 'Turn camera on'} onClick={() => camera.active ? camera.stopCamera() : void camera.startCamera()}>
           {camera.active ? <Camera size={23} /> : <CameraOff size={23} />}
         </button>

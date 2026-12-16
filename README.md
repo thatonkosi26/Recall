@@ -46,11 +46,11 @@ Vite prints the local development URL. From `frontend`, run `npm run typecheck`,
 
 ## Frontend
 
-The main Recall window is the management workspace for people, memories, reminders, and preferences. Choose **Open Smart Glasses** to launch the separate HUD window. Both windows use account data from Supabase. Empty accounts show empty states instead of sample people or reminders. The glasses view does not perform recognition or speech-to-text; its microphone control is UI-only. The Overview image is the supplied visual reference, not an account record.
+The main Recall window is the management workspace for people, memories, reminders, and preferences. Choose **Open Smart Glasses** to launch the separate HUD window. Both windows use account data from Supabase. Empty accounts show empty states instead of sample people or reminders. The glasses view includes experimental speech capture for controlled prototype sessions; see the Phase 6B guide before enabling it. The Overview image is the supplied visual reference, not an account record.
 
-Recall's blue accent is Deep Sky Blue (`#00BFFF`), used sparingly across the glass UI.
+Recall's blue accent is Deep Sky Blue (`#00BFFF`), used sparingly across the glass UI. Phase 6B adds a controlled conversation-to-memory prototype; see [the Phase 6B guide](docs/phase-6b-readiness.md) for provider limitations, consent notice, and Supabase function setup.
 
-On the **People** screen, use the picture button on a profile to set its image. Images are stored in the private profile image bucket and served through short-lived signed URLs.
+On the **People** screen, use the picture button on a profile to set its image. Images are stored in the private profile image bucket and served through short-lived signed URLs. In `/glasses`, microphone capture starts only after an explicit button action and participant notice. Browser speech recognition may transmit audio to its provider. Recall stores the summary and pending memories, not the audio or full transcript.
 
 ## Environment variables
 
@@ -61,7 +61,7 @@ VITE_SUPABASE_URL=
 VITE_SUPABASE_ANON_KEY=
 ```
 
-These are public browser values, not secrets. Never add a Gemini API key to a `VITE_*` variable; configure it as a backend secret when AI functionality is implemented.
+These are public browser values, not secrets. Never add a Gemini API key to a `VITE_*` variable; configure it as a Supabase Edge Function secret as described in the Phase 6B guide.
 
 ## Supabase setup
 

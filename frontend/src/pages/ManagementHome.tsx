@@ -26,7 +26,7 @@ export function ManagementHome() {
       </GlassPanel>
       <div className="management-sections-heading"><h2>Manage Recall</h2><span>{auth.configured ? 'Changes are saved to your private account.' : 'Connect Supabase to load and save account data.'}</span></div>
       <div className="management-sections">{sections.map(({ to, title, detail, icon: Icon }) => <Link className="management-section-link" key={to} to={to}><GlassPanel as="div" className="management-section"><span className="management-section-icon"><Icon size={19} /></span><span className="management-section-copy"><strong>{title}</strong><small>{detail}</small></span><ArrowRight size={17} className="management-arrow" /></GlassPanel></Link>)}</div>
-      <p className="page-note">Recall does not identify faces or process conversations. Only information you add or approve is stored.</p>
+      <p className="page-note">Conversation processing is experimental and intended only for informed, consenting prototype participants. AI-suggested memories remain pending until reviewed.</p>
     </main>
   )
 }
