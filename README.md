@@ -17,6 +17,8 @@ Today, family members and carers help by saying who someone is, explaining the r
 - Searching through photos can interrupt the conversation.
 - Explaining the same thing again and again is tiring for families and carers.
 
+Hearing is another problem. Hearing loss is common in older people, so even when they know who is speaking, they may not catch what is being said. Captions can help a lot, and for some people they may be essential.
+
 Recall explores whether technology can give the right information at the right moment. It is **not** meant to replace family members or carers. It is meant to give extra support and help the person feel more confident and independent.
 
 ## Who it is for
@@ -29,6 +31,19 @@ Recall explores whether technology can give the right information at the right m
 These roles can overlap. A person with memory difficulties may also use the management app, depending on their abilities, preferences and permissions.
 
 > **Not yet checked with real users.** The problem and the features above are based on my own research and assumptions. I have not yet interviewed people with dementia or their carers. This is the next step (see [Next steps](#next-steps)).
+
+## The smart glasses screen
+
+The picture at the top shows the glasses view. It has these parts:
+
+- **Status bar:** shows that Recall is live, the time and the battery level.
+- **Notifications:** upcoming reminders and events, such as a family dinner or a birthday.
+- **Person card:** appears next to someone Recall recognises. It shows their photo, name, relationship, a note about the last conversation, and where you last saw them.
+- **Caption bar:** a bar at the bottom of the screen for text, with a microphone button on the left. In the design it will show live captions. **Live captions are not built yet.**
+
+**Why captions matter.** Many older people have some hearing loss. Written text on the screen can make conversations easier to follow, so captions are a core part of the design and not just an extra. Captions are also useful when a room is noisy. Speech-to-text already works in the prototype, which gives a base to build live captions on.
+
+The image is the visual design for the screen. It is not a record from a real account.
 
 ## Main priority
 
@@ -65,6 +80,7 @@ Recall should also avoid showing the same "unknown person" message again and aga
 
 - Pulling candidate memories out of conversations, and a full review flow to save them
 - Showing relevant memories during an interaction
+- Live captions of what people say on the glasses screen
 - Testing with real users
 
 ## Privacy, consent and safety
@@ -98,7 +114,8 @@ This is a proof of concept, not a healthcare product. Before real-world use, Rec
    - What privacy worries would you have about a camera?
 2. Write up user stories and requirements from what I learn.
 3. Test how reliable face recognition is, including the Recognised, Unknown and Uncertain results.
-4. Finish the memory review flow (confirm, edit or reject candidate memories) and show relevant memories during an interaction.
+4. Build live captions on the glasses screen, with text that is large and easy to read.
+5. Finish the memory review flow (confirm, edit or reject candidate memories) and show relevant memories during an interaction.
 
 ## Technology stack
 
